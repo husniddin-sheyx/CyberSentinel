@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CyberSentinel — Taqdimot (Prezentatsiya)</title>
+  <style>
+    :root {
+      --bg: #070d1a;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #22c55e;
+      --orange: #f97316;
+      --red: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    .deck {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+    }
+    .slide {
+      display: none;
+      width: 100%;
+      max-width: 1020px;
+      min-height: 540px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 44px 52px;
+      box-shadow: 0 24px 60px rgba(0,0,0,0.45);
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .slide.active { display: flex; }
+    h1 { font-size: 2.5rem; margin: 0 0 12px; color: var(--accent); }
+    h2 { font-size: 1.9rem; margin: 0 0 18px; color: var(--accent); }
+    p, li { font-size: 1.12rem; line-height: 1.6; color: var(--text); }
+    .muted { color: var(--muted); }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+    .box {
+      background: #0b1120;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .box h3 { margin: 0 0 8px; color: var(--accent); font-size: 1.1rem; }
+    .tag {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .controls {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 28px;
+      background: #0b1120;
+      border-top: 1px solid var(--border);
+    }
+    button {
+      background: #1e293b;
+      color: var(--text);
+      border: 1px solid #334155;
+      padding: 8px 18px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+    }
+    button:hover { border-color: var(--accent); }
+    code {
+      background: #1e293b;
+      padding: 2px 7px;
+      border-radius: 5px;
+      color: #7dd3fc;
+    }
+    @media print {
+      .controls { display: none; }
+      .slide { display: flex !important; page-break-after: always; margin-bottom: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <!-- Slide 1 -->
+    <section class="slide active">
+      <div>
+        <span class="tag">2-PDF • 8-Loyiha • Ekspert Daraja</span>
+        <h1>CyberSentinel</h1>
+        <p style="font-size:1.35rem; color:#cbd5e1;">
+          Kiberxavfsizlik uchun ko'p qatlamli anomaliya monitoringi va SOC (Security Operations Center) platformasi
+        </p>
+      </div>
+      <div class="grid">
+        <div class="box"><h3>Maqsad</h3><p>Tarmoq oqimlaridan normal bo'lmagan (hujum) faoliyatni real vaqtda aniqlash.</p></div>
+        <div class="box"><h3>Xavfsizlik</h3><p>Faqat ruxsatli laboratoriya datasetlari va himoyaviy tahlil (hujum/skan yo'q).</p></div>
+        <div class="box"><h3>Stek</h3><p>FastAPI, Scikit-Learn, SQLAlchemy, React + TypeScript, WebSocket, Telegram Bot.</p></div>
+      </div>
+    </section>
+
+    <!-- Slide 2 -->
+    <section class="slide">
+      <div>
+        <span class="tag">1. Muammo va Yechim</span>
+        <h2>Nega oddiy qoidalar yetarli emas?</h2>
+        <ul>
+          <li><strong>Muammo:</strong> Zamonaviy tarmoqlarda minglab flowlar o'tadi. Oddiy qoidalar (Rule-based) yangi hujumlarni o'tkazib yuboradi yoki juda ko'p yolg'on signal (False Positive) beradi.</li>
+          <li><strong>Yechim:</strong> CyberSentinel <strong>3 qatlamli</strong> aniqlash tizimini birlashtiradi:
+            <ul>
+              <li>1-qatlam: <strong>Rule-based Baseline</strong> (tezkor chegaraviy tekshiruv)</li>
+              <li>2-qatlam: <strong>Isolation Forest</strong> (noma'lum anomaliyalarni topish)</li>
+              <li>3-qatlam: <strong>Supervised Random Forest</strong> (hujum turini aniq tasniflash: <code>DoS_Hulk</code>, <code>PortScan</code>, <code>BruteForce</code>, <code>Botnet_C2</code>)</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <p class="muted">Vaqt bo'yicha tartiblangan split (Time-ordered split) ishlatiladi — data leakage oldi olinadi.</p>
+    </section>
+
+    <!-- Slide 3 -->
+    <section class="slide">
+      <div>
+        <span class="tag">2. Umumiy Arxitektura</span>
+        <h2>Tizim qanday ishlaydi?</h2>
+        <div class="grid">
+          <div class="box">
+            <h3>1. Data & ML</h3>
+            <p>CSV/Stream qabul qilinadi -> Schema normalizatsiyasi -> Leakage/Imbalance auditi -> 3 qatlamli ML scoring.</p>
+          </div>
+          <div class="box">
+            <h3>2. Correlation & SOC</h3>
+            <p>Bir xil hujumlar <code>dedup_key</code> orqali birlashtiriladi (dublikat bo'lmaydi) va <strong>Case</strong> ga bog'lanadi.</p>
+          </div>
+          <div class="box">
+            <h3>3. Backend & Audit</h3>
+            <p>FastAPI + JWT/RBAC (<code>admin</code>, <code>analyst</code>, <code>viewer</code>), WebSocket jonli oqim va to'liq <code>audit_logs</code>.</p>
+          </div>
+          <div class="box">
+            <h3>4. Frontend & Bot</h3>
+            <p>React SOC Dashboard + Telegram Bot (<code>/alerts</code>, <code>/ack</code>) operatorlarga tezkor xabar beradi.</p>
+          </div>
+        </div>
+      </div>
+      <p class="muted">Barcha ma'lumotlar SQLite/PostgreSQL bazasida saqlanadi.</p>
+    </section>
+
+    <!-- Slide 4 -->
+    <section class="slide">
+      <div>
+        <span class="tag">3. Dataset va Sifat Nazorati</span>
+        <h2>Schema Normalizatsiyasi va Audit</h2>
+        <ul>
+          <li><strong>Dataset:</strong> CIC-IDS2017 / UNSW-NB15 formatidagi laboratoriya telemetriyasi (<code>src_ip</code>, <code>dst_ip</code>, <code>dst_port</code>, <code>protocol</code>, <code>bytes_per_sec</code>, <code>packets_per_sec</code>, <code>syn_flag_count</code>).</li>
+          <li><strong>Avtomatik Audit (<code>ml/pipeline.py</code>):</strong>
+            <ul>
+              <li>Bo'sh (missing) va cheksiz (<code>inf</code>) qiymatlarni tozalash</li>
+              <li>Takroriy qatorlarni (duplicate) aniqlash</li>
+              <li>Class imbalance (hujum ulushi) va label noise tekshiruvi</li>
+            </ul>
+          </li>
+        </ul>
+      </div>
+      <p class="muted">Foydalanuvchi o'zining CSV faylini ham yuklab, sifat hisobotini ko'rishi mumkin.</p>
+    </section>
+
+    <!-- Slide 5 -->
+    <section class="slide">
+      <div>
+        <span class="tag">4. Alert Deduplikatsiya va Case Workflow</span>
+        <h2>SOC Operator Ish Jarayoni</h2>
+        <ul>
+          <li><strong>Deduplikatsiya:</strong> <code>src_ip:dst_ip:dst_port:threat_type</code> kaliti bo'yicha 30 daqiqa ichida takrorlangan hujumlar yangi alert ochmaydi, balki <code>hit_count</code> ni oshiradi.</li>
+          <li><strong>Analyst Feedback & FPR:</strong> Operator alertni <code>Acknowledge</code>, <code>Confirmed</code> yoki <code>False Positive</code> deb belgilaydi — tizim haqiqiy <strong>Analyst FPR</strong> ko'rsatkichini hisoblaydi.</li>
+          <li><strong>Case Management:</strong> Bog'langan alertlar bitta Case ga yig'iladi: <code>new</code> → <code>investigating</code> → <code>closed</code>.</li>
+          <li><strong>Audit Log:</strong> Har bir login, dataset yuklash, alert va case o'zgarishi qayd etiladi.</li>
+        </ul>
+      </div>
+      <p class="muted">Model Drift moduli jonli oqim va o'qitilgan baseline orasidagi Z-score siljishini kuzatadi.</p>
+    </section>
+
+    <!-- Slide 6 -->
+    <section class="slide">
+      <div>
+        <span class="tag">5. Jonli Demo Rejasi</span>
+        <h2>Taqdimotda qanday ko'rsatamiz?</h2>
+        <ol>
+          <li><code>http://localhost:5173</code> ga kirish (<code>admin / Admin123!</code>).</li>
+          <li>Yuqoridagi <strong><code>+20 Stream Simulyatsiya</code></strong> tugmasini bosish — WebSocket orqali jonli flowlar va alertlar tushishini ko'rsatish.</li>
+          <li><strong>SOC & Alertlar</strong> bo'limida <code>Ack</code> / <code>FP</code> bosib, <strong>Analyst FPR</strong> o'zgarishini ko'rsatish.</li>
+          <li><strong>Caselar</strong>, <strong>ML & Drift</strong> (3 model taqqoslanishi) va <strong>Audit Log</strong> tablarini ko'rsatish.</li>
+          <li>Swagger API (<code>http://127.0.0.1:8000/docs</code>) va testlar (<code>4/4 OK</code>) natijasini ko'rsatish.</li>
+        </ol>
+      </div>
+      <p class="muted">E'tiboringiz uchun rahmat! Savollarga tayyormiz.</p>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button id="prev">← Oldingi</button>
+    <span id="counter">1 / 6</span>
+    <div>
+      <button onclick="window.print()">PDF / Chop etish</button>
+      <button id="next">Keyingi →</button>
+    </div>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll(".slide"));
+    let idx = 0;
+    const counter = document.getElementById("counter");
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides.forEach((s, k) => s.classList.toggle("active", k === idx));
+      counter.textContent = `${idx + 1} / ${slides.length}`;
+    }
+    document.getElementById("prev").onclick = () => show(idx - 1);
+    document.getElementById("next").onclick = () => show(idx + 1);
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "ArrowRight" || e.key === " ") show(idx + 1);
+      if (e.key === "ArrowLeft") show(idx - 1);
+    });
+  </script>
+</body>
+</html>
