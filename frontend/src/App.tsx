@@ -51,6 +51,7 @@ export default function App() {
   const [loginUser, setLoginUser] = useState("admin");
   const [loginPass, setLoginPass] = useState("Admin123!");
   const [authError, setAuthError] = useState("");
+  const [loggingIn, setLoggingIn] = useState(false);
 
   const [tab, setTab] = useState<Tab>("soc");
   const [summary, setSummary] = useState<any>(null);
@@ -114,6 +115,7 @@ export default function App() {
   async function handleLogin(e: React.FormEvent) {
     e.preventDefault();
     setAuthError("");
+    setLoggingIn(true);
     try {
       const res = await apiFetch<any>("/api/v1/auth/login", null, {
         method: "POST",
@@ -126,7 +128,9 @@ export default function App() {
       setUsername(res.username);
       setRole(res.role);
     } catch (err: any) {
-      setAuthError(err.message);
+      setAuthError(err.message || "Server bilan aloqa yo'q");
+    } finally {
+      setLoggingIn(false);
     }
   }
 
@@ -200,7 +204,9 @@ export default function App() {
           <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
             <input value={loginUser} onChange={(e) => setLoginUser(e.target.value)} placeholder="Username" required />
             <input type="password" value={loginPass} onChange={(e) => setLoginPass(e.target.value)} placeholder="Parol" required />
-            <button className="btn" type="submit">Kirish</button>
+            <button className="btn" type="submit" disabled={loggingIn}>
+              {loggingIn ? "Kirilmoqda (server uyg'onmoqda)..." : "Kirish"}
+            </button>
           </div>
           <p style={{ color: "var(--muted)", fontSize: "0.75rem", marginTop: 12 }}>
             Demo: <code>admin / Admin123!</code> yoki <code>analyst / Analyst123!</code>
