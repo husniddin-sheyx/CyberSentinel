@@ -9,7 +9,10 @@ MODELS_DIR = DATA_DIR / "models"
 for d in (DATA_DIR, SAMPLES_DIR, MODELS_DIR):
     d.mkdir(parents=True, exist_ok=True)
 
-DATABASE_URL = os.getenv("DATABASE_URL", f"sqlite:///{(DATA_DIR / 'cybersentinel.db').as_posix()}")
+_raw_db = os.getenv("DATABASE_URL", f"sqlite:///{(DATA_DIR / 'cybersentinel.db').as_posix()}")
+if _raw_db.startswith("postgres://"):
+    _raw_db = _raw_db.replace("postgres://", "postgresql://", 1)
+DATABASE_URL = _raw_db
 JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY", "cybersentinel-dev-secret-key-2026-change-in-prod")
 JWT_ALGORITHM = "HS256"
 JWT_ACCESS_EXPIRE_MINUTES = int(os.getenv("JWT_ACCESS_EXPIRE_MINUTES", "60"))
